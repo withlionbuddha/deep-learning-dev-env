@@ -13,20 +13,21 @@ services:
     user: root
     volumes:
       - type: bind
-        source: ${SOURCE_PATH}
-        target: /home/workspace/${PROJECT_NAME}
+        source: "${SOURCE_PATH}"
+        target: "${WORKSPACE_DIR}"
       - type: bind
         source: ${DRIVE_PATH}
         target: /home/drive
         read_only: true
       - type : bind
         source : ${AI_COMPUTE_BENCHMARK_PATH}
-        target : /home/workspace/ai-compute-benchmark
-    working_dir: /home/workspace
+        target : "${WORKSPACE_DIR}/ai-compute-benchmark"
+    working_dir: "${WORKSPACE_DIR}"
     environment:
       NVIDIA_VISIBLE_DEVICES: all
       NVIDIA_DRIVER_CAPABILITIES: compute,utility
       PYTHONUNBUFFERED: "1"
+      PYTHONPATH: "${PYTHONPATH}"
     deploy:
       resources:
         reservations:

@@ -13,10 +13,10 @@ services:
     user: root
     volumes:
       - type: bind
-        source: ${SOURCE_PATH}
-        target: /home/workspace/${PROJECT_NAME}
+        source: "${SOURCE_PATH}"
+        target: "${WORKSPACE_DIR}"
       - type: bind
-        source: ${DRIVE_PATH}
+        source: "${DRIVE_PATH}"
         target: /home/drive
         read_only: true
       - type : bind
@@ -25,9 +25,9 @@ services:
         read_only: true
     environment:
       PYTHONUNBUFFERED: "1"
-      PYTHONPATH: "/home/workspace/${PROJECT_NAME}:/home/workspace/ai-compute-benchmark"
+      PYTHONPATH: "${PYTHONPATH}"
       LD_LIBRARY_PATH: "/usr/lib/wsl/lib"
-    working_dir: /home/workspace
+    working_dir: "${WORKSPACE_DIR}"
     devices:
       - /dev/dxg:/dev/dxg
     restart: unless-stopped

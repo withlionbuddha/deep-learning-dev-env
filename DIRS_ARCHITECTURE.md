@@ -31,20 +31,15 @@ Host(Windows)
  |        │
  |        └──── readonly bind mount
  |
- └── ${AI_COUMPUTE_BENCHMARK_PATH}
- |        │
- |        └──── bind mount
 
 
 Container Runtime Context
  ├── filesystem
- │     ├── /home/workspace/${PROJECT_NAME}
+ │     ├── /home/workspace
  │     │      ↳ host source_path bind mount
  │     │
  │     └── /home/drive
  │            ↳ readonly host drive_path bind mount
- │     ├── /home/workspace/ai-compute-benchmark
- │            ↳ host ai_compute_benchmark_path bind mount
  │
  ├── cwd = /home/workspace
  ├── process = jupyter/python/bash
