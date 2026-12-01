@@ -15,7 +15,7 @@ services:
       - type: bind
         source: "${SOURCE_PATH}"
         target: "${WORKSPACE_DIR}"
-      - type: bin
+      - type: bind
         source: ${DRIVE_PATH}
         target: /home/drive
         read_only: true
