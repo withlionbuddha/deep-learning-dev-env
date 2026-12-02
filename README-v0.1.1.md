@@ -298,9 +298,11 @@ python -m pip --version
 
 ## 14. Jupyter Kernel 선택
 
-노트북에서 Kernel을 선택할 때는 컨테이너 내부 Python을 선택합니다.
+노트북에서 Kernel을 선택할 때는 작업에 사용할 Python 환경을 선택합니다.
 
-권장 경로:
+NVIDIA CUDA 이미지에서는 **Python (PyTorch CUDA)** 또는 **Python (TensorFlow CUDA)**를 선택합니다. 두 커널은 이미지에 등록되어 있으며, 각각 독립된 CUDA 런타임과 cuDNN을 사용합니다.
+
+아래는 가상환경을 별도로 사용하지 않고 해당 경로에 Python이 설치된 이미지의 예시입니다.
 
 ```text
 /usr/local/bin/python
@@ -441,11 +443,14 @@ Docker GPU 확인:
 docker run --rm --gpus all nvidia/cuda:12.5.0-base-ubuntu22.04 nvidia-smi
 ```
 
-컨테이너 내부 PyTorch CUDA 확인:
+CUDA 이미지를 다시 빌드한 뒤 컨테이너 터미널에서 각 가상환경의 Python으로 GPU 인식을 확인합니다. 기본 `python`에는 PyTorch와 TensorFlow가 설치되어 있지 않습니다.
 
 ```bash
-python -c "import torch; print(torch.__version__); print(torch.cuda.is_available())"
+"$PYTORCH_VENV/bin/python" -c 'import torch; print(torch.__version__); print(torch.cuda.is_available())'
+"$TENSORFLOW_VENV/bin/python" -c 'import tensorflow as tf; print(tf.__version__); print(tf.config.list_physical_devices("GPU"))'
 ```
+
+PyTorch는 `True`, TensorFlow는 비어 있지 않은 GPU 목록이 나오는지 확인합니다. 이 명령은 GPU 인식만 확인하며, 실제 연산이나 두 프로세스의 동시 실행을 검증하지는 않습니다.
 
 ### Intel XPU
 
