@@ -10,7 +10,6 @@ services:
     build:
         context: .
         dockerfile: Dockerfile.intel-levelzero-xpu-pytorch-jupyter
-    user: root
     volumes:
       - type: bind
         source: "${SOURCE_PATH}"

@@ -5,12 +5,12 @@
     "../../docker-compose-wsl-intel-xpu-pytorch-jupyter.yml"
   ],
   "workspaceFolder": "/home/workspace",
-  "overrideCommand": true,
+  "overrideCommand": false,
   "forwardPorts": [8888],
   "postStartCommand": [
     "sh",
     "-c",
-    "ln -s /home/drive /home/workspace/drive || true && jupyter notebook --ip=0.0.0.0 --port=8888 --no-browser --allow-root"
+    "ln -s /home/drive /home/workspace/drive || true"
   ] ,
   "runServices":["wsl-intel-xpu-pytorch-jupyter-dev"], 
   "customizations": {

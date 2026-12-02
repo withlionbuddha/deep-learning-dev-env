@@ -4,13 +4,13 @@
   "dockerComposeFile": [
     "../../docker-compose-wsl-intel-irisxe-2.8-xpu-pytorch-jupyter.yml"
   ],
-  "overrideCommand": true,
+  "overrideCommand": false,
   "workspaceFolder": "/home/workspace",
   "forwardPorts": [8888],
   "postStartCommand": [
     "sh",
     "-c",
-    "ln -s /home/drive /home/workspace/drive || true && jupyter notebook --ip=0.0.0.0 --port=8888 --no-browser --allow-root"
+    "ln -s /home/drive /home/workspace/drive || true"
   ] ,
   "runServices":["wsl-intel-irisxe-2.8-xpu-pytorch-jupyter-dev"], 
   "customizations": {
