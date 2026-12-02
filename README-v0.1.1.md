@@ -100,8 +100,8 @@ Current repo    : git@github.com:withlionbuddha/deep-learning-dev-env.git
 | 환경 | Compose 파일 | 서비스 | 프로필 | 접속 주소 예시 |
 |---|---|---|---|---|
 | WSL Intel TensorFlow XPU | [`docker-compose-wsl-intel-xpu-tensorflow-jupyter.yml`](docker-compose-wsl-intel-xpu-tensorflow-jupyter.yml) | `wsl-intel-xpu-tensorflow-jupyter-dev` | `wsl-intel-xpu-tensorflow-jupyter` | `http://localhost:8889` |
-| WSL Intel PyTorch XPU | [`docker-compose-wsl-intel-xpu-pytorch-jupyter.yml`](docker-compose-wsl-intel-xpu-pytorch-jupyter.yml) | `wsl-intel-xpu-pytorch-jupyter-dev` | `wsl-intel-xpu-pytoch-jupyter` | `http://localhost:8890` |
-| WSL Intel Iris Xe 2.8 PyTorch XPU | [`docker-compose-wsl-intel-irisxe-2.8-xpu-pytorch-jupyter.yml`](docker-compose-wsl-intel-irisxe-2.8-xpu-pytorch-jupyter.yml) | `wsl-intel-irisxe-2.8-xpu-pytorch-jupyter-dev` | `wsl-intel-irisxe-2.8-xpu-pytoch-jupyter` | `http://localhost:8890` |
+| WSL Intel PyTorch XPU | [`docker-compose-wsl-intel-xpu-pytorch-jupyter.yml`](docker-compose-wsl-intel-xpu-pytorch-jupyter.yml) | `wsl-intel-xpu-pytorch-jupyter-dev` | `wsl-intel-xpu-pytorch-jupyter` | `http://localhost:8890` |
+| WSL Intel Iris Xe 2.8 PyTorch XPU | [`docker-compose-wsl-intel-irisxe-2.8-xpu-pytorch-jupyter.yml`](docker-compose-wsl-intel-irisxe-2.8-xpu-pytorch-jupyter.yml) | `wsl-intel-irisxe-2.8-xpu-pytorch-jupyter-dev` | `wsl-intel-irisxe-2.8-xpu-pytorch-jupyter` | `http://localhost:8890` |
 | WSL Intel OpenVINO | [`docker-compose-wsl-intel-xpu-openvino-jupyter.yml`](docker-compose-wsl-intel-xpu-openvino-jupyter.yml) | `wsl-intel-xpu-openvino-jupyter-dev` | `wsl-intel-xpu-openvino-jupyter` | `http://localhost:8891` |
 | WSL NVIDIA CUDA | [`docker-compose-wsl-intel-nvidia-cuda.yml`](docker-compose-wsl-intel-nvidia-cuda.yml) | `intel-nvidia-cuda-dev` | `wsl-nvidia-cuda` | `http://localhost:8892` |
 | Linux NVIDIA CUDA | [`docker-compose-linux-nvidia-cuda.yml`](docker-compose-linux-nvidia-cuda.yml) | `linux-nvidia-cuda-dev` | `linux-nvidia-cuda` | `http://localhost:8893` |

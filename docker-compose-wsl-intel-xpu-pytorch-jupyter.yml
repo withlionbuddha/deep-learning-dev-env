@@ -3,7 +3,7 @@ version: "3.9"
 services: 
   wsl-intel-xpu-pytorch-jupyter-dev:
     container_name: ${COMPOSE_PROJECT_NAME}-wsl-intel-xpu-pytorch-jupyter-dev
-    profiles: ["wsl-intel-xpu-pytoch-jupyter"]
+    profiles: ["wsl-intel-xpu-pytorch-jupyter"]
     image: intel-levelzero-xpu-pytorch-jupyter:latest
     ports:
       - "${PYTORCH_XPU_HOST_PORT}:8888"
