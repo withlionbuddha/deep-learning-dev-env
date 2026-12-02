@@ -62,34 +62,43 @@ RUN python -m pip install --user --upgrade \
     wheel
 
 # -----------------------------------
-# NVIDIA CUDA용 TensorFlow 설치
-# TensorFlow GPU 사용 경로
+# CUDA 프레임워크별 가상환경
 # -----------------------------------
-RUN python -m pip install --user --no-cache-dir \
-    "tensorflow[and-cuda]"
+ENV PYTORCH_VENV=/home/dev/.venvs/pytorch-cuda \
+    TENSORFLOW_VENV=/home/dev/.venvs/tensorflow-cuda
 
-# -----------------------------------
-# NVIDIA CUDA용 PyTorch 설치
-# CUDA 12.4 wheel 사용
-# -----------------------------------
-RUN python -m pip install --user --no-cache-dir \
-    torch \
-    torchvision \
-    torchaudio \
-    --index-url https://download.pytorch.org/whl/cu124
+ARG PYTORCH_VERSION=2.6.0+cu124
+ARG TORCHVISION_VERSION=0.21.0+cu124
+ARG TORCHAUDIO_VERSION=2.6.0+cu124
+ARG TENSORFLOW_VERSION=2.22.0
 
-# -----------------------------------
-# Python 패키지 설치
-# -----------------------------------
-RUN python -m pip install --user --no-cache-dir \
-    notebook \
-    jupyterlab \
-    ipywidgets \
-    numpy \
-    pandas \
-    matplotlib \
-    scikit-learn \
-    tensorflow
+RUN python -m venv "$PYTORCH_VENV" \
+ && python -m venv "$TENSORFLOW_VENV"
+
+# PyTorch용 CUDA 12.4 라이브러리는 PyTorch 가상환경에만 설치
+RUN "$PYTORCH_VENV/bin/python" -m pip install --no-cache-dir \
+        --index-url https://download.pytorch.org/whl/cu124 \
+        "torch==${PYTORCH_VERSION}" \
+        "torchvision==${TORCHVISION_VERSION}" \
+        "torchaudio==${TORCHAUDIO_VERSION}" \
+ && "$PYTORCH_VENV/bin/python" -m pip install --no-cache-dir \
+        ipykernel ipywidgets numpy pandas matplotlib scikit-learn \
+ && "$PYTORCH_VENV/bin/python" -m pip check
+
+# TensorFlow용 CUDA 라이브러리는 TensorFlow 가상환경에만 설치
+RUN "$TENSORFLOW_VENV/bin/python" -m pip install --no-cache-dir \
+        "tensorflow[and-cuda]==${TENSORFLOW_VERSION}" \
+        ipykernel ipywidgets numpy pandas matplotlib scikit-learn \
+ && "$TENSORFLOW_VENV/bin/python" -m pip check
+
+# JupyterLab 서버는 한 번만 실행하고, 노트북마다 커널을 선택
+RUN python -m pip install --user --no-cache-dir notebook jupyterlab ipywidgets \
+ && "$PYTORCH_VENV/bin/python" -m ipykernel install --user \
+        --name pytorch-cuda --display-name "Python (PyTorch CUDA)" \
+        --env VIRTUAL_ENV "$PYTORCH_VENV" --env PATH "$PYTORCH_VENV/bin:\${PATH}" \
+ && "$TENSORFLOW_VENV/bin/python" -m ipykernel install --user \
+        --name tensorflow-cuda --display-name "Python (TensorFlow CUDA)" \
+        --env VIRTUAL_ENV "$TENSORFLOW_VENV" --env PATH "$TENSORFLOW_VENV/bin:\${PATH}"
 
 # -----------------------------------
 # Jupyter 기본 설정 디렉토리 생성
