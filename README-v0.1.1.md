@@ -95,51 +95,28 @@ Current repo    : git@github.com:withlionbuddha/deep-learning-dev-env.git
 
 ## 3. 지원 환경
 
-| 구분 | Compose 파일 | Service | Profile | 외부 포트 예시 | 내부 Jupyter 포트 | Dockerfile |
-|---|---|---|---|---:|---:|---|
-| WSL Intel TensorFlow XPU | `docker-compose-wsl-intel-tensorflow-xpu.yml` | `intel-tensorflow-xpu-dev` | `tensorflow-xpu` | `8889` | `8888` | `Dockerfile.intel-tensorflow-xpu` |
-| WSL Intel PyTorch XPU | `docker-compose-wsl-intel-pytorch-xpu.yml` | `intel-pytorch-xpu-dev` | `pytorch-xpu` | `8890` | `8888` | `Dockerfile.intel-pytorch-xpu` |
-| WSL Intel OpenVINO | `docker-compose-wsl-intel-openvino.yml` | `intel-openvino-dev` | `openvino` | `8891` | `8888` | `Dockerfile.intel-openvino` |
-| WSL NVIDIA CUDA | `docker-compose-wsl-intel-nvidia-cuda.yml` | `intel-nvidia-cuda-dev` | `wsl-nvidia-cuda` | `8892` | `8888` | `Dockerfile.intel-nvidia-cuda` |
-| Linux NVIDIA CUDA | `docker-compose-linux-nvidia-cuda.yml` | `linux-nvidia-cuda-dev` | `linux-nvidia-cuda` | `8893` | `8888` | `Dockerfile.intel-nvidia-cuda` |
-| WSL Intel Numpy XPU | `docker-compose-wsl-intel-xpu.yml` | `intel-xpu-dev` | `wsl-xpu` | `8894` | `8888` | `Dockerfile.intel-xpu` |
+### JupyterLab 포함 프로필
+
+| 환경 | Compose 파일 | 서비스 | 프로필 | 접속 주소 예시 |
+|---|---|---|---|---|
+| WSL Intel TensorFlow XPU | [`docker-compose-wsl-intel-xpu-tensorflow-jupyter.yml`](docker-compose-wsl-intel-xpu-tensorflow-jupyter.yml) | `wsl-intel-xpu-tensorflow-jupyter-dev` | `wsl-intel-xpu-tensorflow-jupyter` | `http://localhost:8889` |
+| WSL Intel PyTorch XPU | [`docker-compose-wsl-intel-xpu-pytorch-jupyter.yml`](docker-compose-wsl-intel-xpu-pytorch-jupyter.yml) | `wsl-intel-xpu-pytorch-jupyter-dev` | `wsl-intel-xpu-pytoch-jupyter` | `http://localhost:8890` |
+| WSL Intel Iris Xe 2.8 PyTorch XPU | [`docker-compose-wsl-intel-irisxe-2.8-xpu-pytorch-jupyter.yml`](docker-compose-wsl-intel-irisxe-2.8-xpu-pytorch-jupyter.yml) | `wsl-intel-irisxe-2.8-xpu-pytorch-jupyter-dev` | `wsl-intel-irisxe-2.8-xpu-pytoch-jupyter` | `http://localhost:8890` |
+| WSL Intel OpenVINO | [`docker-compose-wsl-intel-xpu-openvino-jupyter.yml`](docker-compose-wsl-intel-xpu-openvino-jupyter.yml) | `wsl-intel-xpu-openvino-jupyter-dev` | `wsl-intel-xpu-openvino-jupyter` | `http://localhost:8891` |
+| WSL NVIDIA CUDA | [`docker-compose-wsl-intel-nvidia-cuda.yml`](docker-compose-wsl-intel-nvidia-cuda.yml) | `intel-nvidia-cuda-dev` | `wsl-nvidia-cuda` | `http://localhost:8892` |
+| Linux NVIDIA CUDA | [`docker-compose-linux-nvidia-cuda.yml`](docker-compose-linux-nvidia-cuda.yml) | `linux-nvidia-cuda-dev` | `linux-nvidia-cuda` | `http://localhost:8893` |
+
+Jupyter가 없는 XPU 프로필은 터미널에서 연산을 실행하는 용도입니다. 해당 프로필에 이 표의 Jupyter 포트는 적용되지 않습니다.
 
 ---
 
 ## 4. 저장소 구조
 
-```text
-deep-learning-dev-env/
-├─ .devcontainer/
-│  ├─ wsl-intel-tensorflow-xpu/
-│  │  └─ devcontainer.json
-│  ├─ wsl-intel-pytorch-xpu/
-│  │  └─ devcontainer.json
-│  ├─ wsl-intel-openvino/
-│  │  └─ devcontainer.json
-│  ├─ wsl-intel-nvidia-cuda/
-│  │  └─ devcontainer.json
-│  └─ linux-nvidia-cuda/
-│  |  └─ devcontainer.json
-│  └─ wsl-intel-xpu/
-│     └─ devcontainer.json
-│
-├─ docker-compose-wsl-intel-tensorflow-xpu.yml
-├─ docker-compose-wsl-intel-pytorch-xpu.yml
-├─ docker-compose-wsl-intel-openvino.yml
-├─ docker-compose-wsl-intel-nvidia-cuda.yml
-├─ docker-compose-linux-nvidia-cuda.yml
-├─ docker-compose-wsl-intel-xpu.yml
-│
-├─ Dockerfile.intel-tensorflow-xpu
-├─ Dockerfile.intel-pytorch-xpu
-├─ Dockerfile.intel-openvino
-├─ Dockerfile.intel-nvidia-cuda
-├─ Dockerfile.intel-xpu
-│
-├─ .env
-└─ README.md
-```
+- `.devcontainer/`: VS Code 환경별 설정. 각 `devcontainer.json`의 `dockerComposeFile`이 사용할 Compose 파일을 지정합니다.
+- `docker-compose-*.yml`: 환경별 서비스, 프로필, 마운트, 포트 설정입니다.
+- `Dockerfile.*`: 각 Compose 서비스의 `build.dockerfile`이 가리키는 이미지 정의입니다.
+- [`.env.example`](.env.example): 호스트 경로와 포트 변수 예제입니다. `.env`로 복사해 사용합니다.
+- [`README-v0.1.0.md`](README-v0.1.0.md): 이전 버전의 문서입니다.
 
 ---
 
@@ -167,8 +144,7 @@ deep-learning-dev-env/
 
 ## 6. 환경 변수 설정
 
-저장소 루트에 `.env`를 만들고 아래 예제를 참고해 호스트 경로를 실제 환경에 맞게 수정합니다.
-`.env.example`을 복사해 시작했다면, WSL CUDA에서는 `NVIDIA_CUDA_HOST_PORT` 대신 Compose가 읽는 `WSL_NVIDIA_CUDA_HOST_PORT`를 사용합니다.
+저장소 루트에서 [`.env.example`](.env.example)을 `.env`로 복사한 뒤 호스트 경로를 실제 환경에 맞게 수정합니다. 기존 `.env`를 쓰는 경우 WSL CUDA의 호스트 포트를 지정하려면 `WSL_NVIDIA_CUDA_HOST_PORT=8892`를 추가합니다.
 
 ```env
 ENV='dev'
@@ -204,76 +180,46 @@ XPU_HOST_PORT=8894
 
 ## 7. 포트 설계 기준
 
-컨테이너 내부 Jupyter 포트는 모든 환경에서 `8888`로 통일합니다.
-
-외부 접속 포트만 compose 파일과 `.env`에서 환경별로 다르게 지정합니다.
+JupyterLab 포함 프로필의 컨테이너 포트는 `8888`입니다. 호스트에서 접속할 포트는 `.env`에서 지정합니다.
 
 ```yaml
 ports:
-  - "${JUPYTER_HOST_PORT}:8888"
+  - "${WSL_NVIDIA_CUDA_HOST_PORT}:8888"
 ```
 
-의미는 다음과 같습니다.
+WSL CUDA의 예제 값은 `8892`입니다. Compose 파일에 고정값을 두지 않으므로 다른 포트를 쓰려면 `.env`의 값을 바꿉니다.
 
-```text
-호스트 외부 포트 : 컨테이너 내부 포트
-```
-
-예시:
-
-| 환경 | 외부 접속 주소 | 컨테이너 내부 Jupyter 포트 |
-|---|---|---:|
-| TensorFlow XPU | `http://localhost:8889` | `8888` |
-| PyTorch XPU | `http://localhost:8890` | `8888` |
-| OpenVINO | `http://localhost:8891` | `8888` |
-| WSL NVIDIA CUDA | `http://localhost:8892` | `8888` |
-| Linux NVIDIA CUDA | `http://localhost:8893` | `8888` |
-| XPU | `http://localhost:8894` | `8888` |
+두 PyTorch Jupyter 프로필은 같은 `PYTORCH_XPU_HOST_PORT`를 사용합니다. 동시에 실행하려면 두 실행에서 서로 다른 호스트 포트를 지정합니다.
 
 ---
 
-## 8. Dockerfile의 Jupyter 포트
+## 8. Dockerfile의 Jupyter 시작 명령
 
-Dockerfile에서는 내부 Jupyter 포트를 `8888`로 통일합니다.
+Jupyter 이미지는 기본 사용자 `dev`로 `jupyter lab`을 실행합니다. 토큰 인증은 기본값을 유지합니다.
 
 ```dockerfile
 EXPOSE 8888
-
 ENTRYPOINT ["/usr/bin/tini", "--"]
-
-CMD ["jupyter", "lab", \
-     "--ip=0.0.0.0", \
-     "--port=8888", \
-     "--no-browser", \
-     "--ServerApp.token=", \
-     "--ServerApp.allow_origin=*"]
+CMD ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser"]
 ```
 
-| 설정 | 의미 |
-|---|---|
-| `EXPOSE 8888` | 이미지가 내부적으로 `8888` 포트를 사용한다는 메타데이터 |
-| `--port=8888` | Jupyter Lab 서버가 컨테이너 내부 `8888` 포트에서 실행됨 |
-| compose `ports` 왼쪽 | 호스트 외부 접속 포트 |
-| compose `ports` 오른쪽 | 컨테이너 내부 Jupyter 포트 |
+직접 Compose로 띄운 경우 `docker compose logs`에서 토큰이 포함된 URL을 확인합니다. 로그에 표시된 토큰을 사용하되 접속 주소의 포트는 3절에 나온 호스트 포트로 바꿉니다.
 
 ---
 
 ## 9. Dev Container에서 Jupyter 실행
 
-`.devcontainer/*/devcontainer.json`에서 Jupyter를 직접 실행한다면 포트를 `8888`로 맞춥니다.
+Jupyter 프로필은 `overrideCommand: false`로 이미지의 시작 명령을 유지합니다. `postStartCommand`는 드라이브 링크만 만들고 Jupyter를 다시 실행하지 않습니다.
 
 ```json
 {
-  "postStartCommand": [
-    "sh",
-    "-c",
-    "ln -s /home/drive /home/workspace/drive || true && jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root --ServerApp.token= --ServerApp.allow_origin=*"
-  ],
+  "overrideCommand": false,
+  "postStartCommand": ["sh", "-c", "ln -s /home/drive /home/workspace/drive || true"],
   "forwardPorts": [8888]
 }
 ```
 
-`overrideCommand: true`가 설정되어 있으면 Dockerfile의 `CMD`가 Dev Container 실행 과정에서 덮어써질 수 있습니다. 이 경우 Jupyter 실행은 컨테이너 생성후 실행되는 `postStartCommand`가 담당합니다.
+직접 Compose로 시작하든 VS Code에서 열든, 같은 컨테이너에서는 JupyterLab이 한 번만 실행됩니다.
 
 ---
 
@@ -288,129 +234,37 @@ cd deep-learning-dev-env
 
 ## 11. VS Code Dev Container 실행
 
-VS Code에서 저장소 루트 폴더를 엽니다.
+저장소 루트에서 VS Code 명령 팔레트의 **Dev Containers: Reopen in Container**를 실행하고 필요한 구성을 선택합니다. JupyterLab을 쓰려면 다음 설정 중 하나를 선택합니다.
 
-```text
-File → Open Folder → deep-learning-dev-env
-```
+- WSL Intel TensorFlow XPU: [`wsl-intel-tensorflow-jupyter`](.devcontainer/wsl-intel-tensorflow-jupyter/devcontainer.json)
+- WSL Intel PyTorch XPU: [`wsl-intel-pytorch-jupyter`](.devcontainer/wsl-intel-pytorch-jupyter/devcontainer.json)
+- WSL Intel Iris Xe 2.8 PyTorch XPU: [`wsl-intel-irisxe-2.8-pytorch-jupyter`](.devcontainer/wsl-intel-irisxe-2.8-pytorch-jupyter/devcontainer.json)
+- WSL Intel OpenVINO: [`wsl-intel-openvino-jupyter`](.devcontainer/wsl-intel-openvino-jupyter/devcontainer.json)
+- WSL NVIDIA CUDA: [`wsl-intel-nvidia-cuda`](.devcontainer/wsl-intel-nvidia-cuda/devcontainer.json)
+- Linux NVIDIA CUDA: [`linux-intel-nvidia-cuda`](.devcontainer/linux-intel-nvidia-cuda/devcontainer.json)
 
-명령 팔레트를 실행합니다.
-
-```text
-Ctrl + Shift + P
-```
-
-다음 명령을 선택합니다.
-
-```text
-Dev Containers: Reopen in Container
-```
-
-환경 선택 목록에서 필요한 항목을 하나 선택합니다.
-
-```text
-wsl-intel-tensorflow-xpu
-wsl-intel-pytorch-xpu
-wsl-intel-openvino
-wsl-intel-nvidia-cuda
-linux-nvidia-cuda
-wsl-intel-xpu
-
-```
+이미 열어 둔 Dev Container라면 **Dev Containers: Rebuild Container**로 변경 사항을 적용합니다.
 
 ---
 
 ## 12. Docker Compose 직접 실행
 
-### WSL Intel TensorFlow XPU
+저장소 루트에서 6절의 `.env`를 준비한 뒤 실행합니다. 아래는 WSL NVIDIA CUDA 예시입니다. 다른 Jupyter 환경은 3절 표의 파일명과 프로필을 그대로 사용합니다.
 
 ```bash
-docker compose \
-  -f docker-compose-wsl-intel-tensorflow-xpu.yml \
-  --profile tensorflow-xpu \
-  up -d --build
+docker compose -f docker-compose-wsl-intel-nvidia-cuda.yml --profile wsl-nvidia-cuda config
+docker compose -f docker-compose-wsl-intel-nvidia-cuda.yml --profile wsl-nvidia-cuda up -d --build
+docker compose -f docker-compose-wsl-intel-nvidia-cuda.yml --profile wsl-nvidia-cuda logs intel-nvidia-cuda-dev
 ```
 
-접속 주소:
+예제 값을 사용했다면 `http://localhost:8892`를 열고 로그에 나온 토큰을 입력합니다.
 
-```text
-http://localhost:8889
-```
-
-### WSL Intel PyTorch XPU
+Jupyter 없이 Intel Level Zero XPU 환경을 실행하려면 다음 명령을 사용합니다.
 
 ```bash
-docker compose \
-  -f docker-compose-wsl-intel-pytorch-xpu.yml \
-  --profile pytorch-xpu \
-  up -d --build
+docker compose -f docker-compose-wsl-intel-levelzero-xpu.yml --profile wsl-intel-levelzero-xpu up -d --build
 ```
 
-접속 주소:
-
-```text
-http://localhost:8890
-```
-
-### WSL Intel OpenVINO
-
-```bash
-docker compose \
-  -f docker-compose-wsl-intel-openvino.yml \
-  --profile openvino \
-  up -d --build
-```
-
-접속 주소:
-
-```text
-http://localhost:8891
-```
-
-### WSL NVIDIA CUDA
-
-```bash
-docker compose \
-  -f docker-compose-wsl-intel-nvidia-cuda.yml \
-  --profile wsl-nvidia-cuda \
-  up -d --build
-```
-
-접속 주소:
-
-```text
-http://localhost:8892
-```
-
-### Linux NVIDIA CUDA
-
-```bash
-docker compose \
-  -f docker-compose-linux-nvidia-cuda.yml \
-  --profile linux-nvidia-cuda \
-  up -d --build
-```
-
-접속 주소:
-
-```text
-http://localhost:8893
-```
-
-### WSL Intel XPU
-
-```bash
-docker compose \
-  -f docker-compose-wsl-intel-xpu.yml \
-  --profile intel-xpu \
-  up -d --build
-```
-
-접속 주소:
-
-```text
-http://localhost:8894
-```
 ---
 
 ## 13. Python 설치 기준
