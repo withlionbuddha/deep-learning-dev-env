@@ -1,6 +1,6 @@
 {
   "name": "wsl-intel-nvidia-cuda-dev-env",
-  "service": "wsl-intel-nvidia-cuda-dev",
+  "service": "intel-nvidia-cuda-dev",
   "dockerComposeFile": [
     "../../docker-compose-wsl-intel-nvidia-cuda.yml"
   ],
@@ -12,7 +12,7 @@
     "-c",
     "ln -s /home/drive /home/workspace/drive || true && jupyter notebook --ip=0.0.0.0 --port=8888 --no-browser --allow-root"
   ] ,
-  "runServices":["wsl-intel-nvidia-cuda-dev"],
+  "runServices":["intel-nvidia-cuda-dev"],
   "customizations": {
     "vscode": {
       "extensions": [
